@@ -1,0 +1,1483 @@
+\documentclass[12pt, a4paper]{report}
+
+% â”€â”€â”€ Font & Encoding â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}            % Palatino -- premium elegant serif body font
+\usepackage[scaled=0.92]{helvet} % Helvetica for sans-serif (headers / boxes)
+\usepackage{courier}             % Courier for monospace (code)
+\usepackage{microtype}           % Professional microtypography
+\linespread{1.06}                % Palatino breathes with a touch of extra leading
+
+% â”€â”€â”€ Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\usepackage[margin=2.5cm, top=3cm, bottom=3.2cm, headheight=28pt]{geometry}
+
+% â”€â”€â”€ Core Packages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings, skins, breakable}
+\usepackage{hyperref}
+
+% â”€â”€â”€ Color Palette â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\definecolor{primaryblue}{HTML}{1B3A5C}
+\definecolor{accentcyan}{HTML}{0096B7}
+\definecolor{accentgold}{HTML}{C8922A}
+\definecolor{lightgray}{HTML}{F4F6F8}
+\definecolor{midgray}{HTML}{8A9BAE}
+\definecolor{darkgray}{HTML}{2E2E2E}
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codeframe}{HTML}{D0DCE8}
+\definecolor{codecomment}{HTML}{1A5C28}
+\definecolor{codestring}{HTML}{7B0000}
+\definecolor{codekeyword}{HTML}{002080}
+\definecolor{boxbg}{HTML}{EEF6FB}
+\definecolor{boxborder}{HTML}{0096B7}
+\definecolor{warningbg}{HTML}{FEF8EC}
+\definecolor{warningborder}{HTML}{D4820A}
+
+% â”€â”€â”€ Hyperref â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\hypersetup{
+    colorlinks        = true,
+    linkcolor         = primaryblue,
+    urlcolor          = accentcyan,
+    citecolor         = accentcyan,
+    pdftitle          = {Statistical Data Mining Lab Report Report},
+    bookmarksnumbered = true,
+}
+
+% â”€â”€â”€ Chapter Heading -- large gold number + navy title + cyan rule â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{primaryblue}}
+  {\normalsize\sffamily\color{accentgold}\MakeUppercase{\chaptertitlename}\quad
+   {\fontsize{40}{40}\selectfont\color{accentgold}\thechapter}}
+  {-6pt}
+  {\LARGE}
+  [{\vspace{4pt}\color{accentcyan}\rule{\linewidth}{2.5pt}}]
+
+% â”€â”€â”€ Section / Subsection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{primaryblue}}
+  {\color{accentcyan}\thesection}{10pt}{}
+  [{\color{codeframe}\vspace{1pt}\rule{\linewidth}{0.8pt}}]
+
+\titleformat{\subsection}
+  {\sffamily\normalsize\bfseries\color{darkgray}}
+  {\color{midgray}\thesubsection}{8pt}{}
+
+\titleformat{\subsubsection}
+  {\sffamily\small\bfseries\itshape\color{midgray}}
+  {\thesubsubsection}{6pt}{}
+
+\titlespacing*{\chapter}   {0pt}{0pt}{28pt}
+\titlespacing*{\section}   {0pt}{18pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% â”€â”€â”€ Header / Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{midgray}{\nouppercase{\leftmark}}}
+\fancyhead[R]{\small\sffamily\textbf{\textcolor{accentcyan}{Statistical Data Mining Lab Report}}}
+\fancyfoot[C]{\small\sffamily\textcolor{midgray}{---\ \thepage\ ---}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{%
+  \noindent\textcolor{codeframe}{\rule{\headwidth}{0.6pt}}}
+\renewcommand{\footrulewidth}{0pt}
+% Chapter-opening pages use \thispagestyle{plain} automatically.
+% Redefine plain to match fancy so every page looks identical.
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\textcolor{midgray}{\nouppercase{\leftmark}}}
+  \fancyhead[R]{\small\sffamily\textbf{\textcolor{accentcyan}{Statistical Data Mining Lab Report}}}
+  \fancyfoot[C]{\small\sffamily\textcolor{midgray}{---\ \thepage\ ---}}
+  \renewcommand{\headrulewidth}{0.6pt}
+  \renewcommand{\headrule}{%
+    \noindent\textcolor{codeframe}{\rule{\headwidth}{0.6pt}}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% â”€â”€â”€ Code Listing Style â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\lstdefinestyle{pythonstyle}{
+    language          = Python,
+    backgroundcolor   = \color{codebg},
+    basicstyle        = \ttfamily\small\color{black},
+    keywordstyle      = \color{codekeyword}\bfseries,
+    stringstyle       = \color{codestring},
+    commentstyle      = \color{codecomment}\itshape,
+    numberstyle       = \tiny\sffamily\color{darkgray},
+    numbers           = left,
+    numbersep         = 10pt,
+    stepnumber        = 1,
+    breaklines        = true,
+    breakatwhitespace = true,
+    showstringspaces  = false,
+    frame             = none,
+    xleftmargin       = 20pt,
+    tabsize           = 4,
+    captionpos        = b,
+    morekeywords      = {import, from, as, True, False, None,
+                         print, len, range, set, list, dict, tuple},
+    literate          = {~}{$\sim$}{1},
+}
+
+% â”€â”€â”€ Floating label code box â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\newtcblisting{pycode}[1][]{
+    listing only,
+    listing style  = pythonstyle,
+    breakable, enhanced,
+    colback        = codebg,
+    colframe       = codeframe,
+    arc            = 6pt,
+    boxrule        = 0.8pt,
+    leftrule       = 3pt,
+    left = 2pt, right = 4pt, top = 6pt, bottom = 6pt,
+    title = {\sffamily\small\bfseries\textcolor{primaryblue}{Python Code}},
+    attach boxed title to top left = {xshift=10pt, yshift=-7pt},
+    boxed title style = {colback=white, colframe=codeframe, arc=4pt, boxrule=0.6pt},
+    #1
+}
+
+% â”€â”€â”€ Output Box â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\newtcolorbox{outputbox}[1][Output]{
+    breakable, enhanced,
+    colback      = lightgray,
+    colframe     = primaryblue,
+    arc          = 6pt, boxrule = 0.7pt, leftrule = 3.5pt,
+    title = {\sffamily\small\bfseries\textcolor{white}{#1}},
+    colbacktitle = primaryblue,
+    attach boxed title to top left = {xshift=10pt, yshift=-7pt},
+    boxed title style = {colback=primaryblue, arc=4pt, boxrule=0pt},
+    left = 8pt, right = 8pt, top = 8pt, bottom = 7pt,
+}
+
+% â”€â”€â”€ Comment Box â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\newtcolorbox{commentbox}{
+    breakable, enhanced,
+    colback      = boxbg,
+    colframe     = boxborder,
+    arc          = 6pt, boxrule = 0.6pt, leftrule = 4pt,
+    title = {\sffamily\small\bfseries\textcolor{white}{Comment}},
+    colbacktitle = accentcyan,
+    attach boxed title to top left = {xshift=10pt, yshift=-7pt},
+    boxed title style = {colback=accentcyan, arc=4pt, boxrule=0pt},
+    left = 8pt, right = 8pt, top = 8pt, bottom = 7pt,
+}
+
+% â”€â”€â”€ Interpretation Box â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\newtcolorbox{interpretbox}{
+    breakable, enhanced,
+    colback      = warningbg,
+    colframe     = warningborder,
+    arc          = 6pt, boxrule = 0.6pt, leftrule = 4pt,
+    title = {\sffamily\small\bfseries\textcolor{white}{Interpretation}},
+    colbacktitle = warningborder,
+    attach boxed title to top left = {xshift=10pt, yshift=-7pt},
+    boxed title style = {colback=warningborder, arc=4pt, boxrule=0pt},
+    left = 8pt, right = 8pt, top = 8pt, bottom = 7pt,
+}
+
+% â”€â”€â”€ Table of Contents â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\renewcommand{\contentsname}{\sffamily\color{primaryblue}Contents}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\color{primaryblue}}
+\renewcommand{\cftchappagefont}{\sffamily\bfseries\color{primaryblue}}
+\renewcommand{\cftsecfont}{\sffamily\small\color{darkgray}}
+\renewcommand{\cftsecpagefont}{\sffamily\small\color{midgray}}
+\renewcommand{\cftsubsecfont}{\sffamily\footnotesize\color{midgray}}
+\setlength{\cftbeforechapskip}{9pt}
+\setlength{\cftbeforesecskip}{2pt}
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftdotsep}{3}
+
+% â”€â”€â”€ Captions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\captionsetup{
+    font      = {small, sf},
+    labelfont = {bf, color=primaryblue},
+    textfont  = {it, color=darkgray},
+    labelsep  = period,
+    skip      = 7pt,
+}
+
+% â”€â”€â”€ Lists â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\setlist[itemize]{
+    leftmargin = *,
+    label      = \textcolor{accentcyan}{\small$\blacktriangleright$},
+    itemsep    = 3pt,
+}
+\setlist[enumerate]{leftmargin=*, itemsep=3pt}
+
+% â”€â”€â”€ Misc â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\renewcommand{\chaptername}{Problem}
+
+\begin{document}
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  TITLE PAGE
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+
+% â”€â”€â”€ TOC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\begingroup
+  \setcounter{tocdepth}{1}
+  \setlength{\cftbeforechapskip}{2pt}
+  \setlength{\cftbeforesecskip}{0pt}
+  \renewcommand{\baselinestretch}{0.88}\normalsize
+  \tableofcontents
+\endgroup
+\newpage
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  CHAPTER 1 â€“ DATA PREPROCESSING
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+\chapter{Data Preprocessing}
+
+\begin{tcolorbox}[colback=boxbg, colframe=accentcyan, arc=4pt, boxrule=0.8pt]
+\textbf{Q1:} Perform a complete Data Preprocessing and answer the following:
+\begin{enumerate}[label=\textcolor{accentcyan}{\arabic*.}]
+    \item Load the dataset and examine its structure, data types, and first few records.
+    \item Compute descriptive statistics for numeric and categorical features.
+    \item Identify and handle missing values.
+    \item Visualize numeric and categorical variables and explore relationships between features.
+    \item Apply encoding techniques for categorical variables.
+    \item Perform binning and discretization of numeric variables.
+    \item Detect and handle outliers using suitable methods.
+    \item Perform aggregation and group-wise analysis.
+\end{enumerate}
+\end{tcolorbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Import Important Python Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from scipy import stats
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+from sklearn.decomposition import PCA
+import warnings
+warnings.filterwarnings("ignore")
+\end{lstlisting}
+
+\begin{tcolorbox}[colback=lightgray, colframe=primaryblue, arc=4pt, boxrule=0.8pt,
+                  title=\textbf{Library Reference}, colbacktitle=primaryblue, fonttitle=\small\sffamily\color{white}]
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Library} & \textbf{Purpose} \\
+\midrule
+\texttt{pandas}             & Loading, inspecting and manipulating datasets \\
+\texttt{numpy}              & Numerical operations \\
+\texttt{matplotlib / seaborn} & Creating plots and visualizations \\
+\texttt{scipy.stats}        & Statistical operations including Z-score \\
+\texttt{sklearn.preprocessing} & Encoding, binning and discretization \\
+\texttt{sklearn.decomposition} & PCA (dimensionality reduction) \\
+\texttt{warnings}           & Suppressing unnecessary warnings \\
+\bottomrule
+\end{tabular}
+\end{tcolorbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Load Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+df = pd.read_csv("/content/healthcare-dataset-stroke-data.csv")
+df.head(5)
+\end{lstlisting}
+
+\subsection{Shape of Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+df.shape
+\end{lstlisting}
+
+\begin{outputbox}
+\texttt{(5110, 12)}
+\end{outputbox}
+
+\subsection{Data Information}
+
+\begin{lstlisting}[style=pythonstyle]
+df.info()
+\end{lstlisting}
+
+\begin{outputbox}
+\begin{verbatim}
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5110 entries, 0 to 5109
+Data columns (total 12 columns):
+ #   Column             Non-Null Count  Dtype
+---  ------             --------------  -----
+ 0   id                 5110 non-null   int64
+ 1   gender             5110 non-null   object
+ 2   age                5110 non-null   float64
+ 3   hypertension       5110 non-null   int64
+ 4   heart_disease      5110 non-null   int64
+ 5   ever_married       5110 non-null   object
+ 6   work_type          5110 non-null   object
+ 7   Residence_type     5110 non-null   object
+ 8   avg_glucose_level  5110 non-null   float64
+ 9   bmi                4909 non-null   float64
+10   smoking_status     5110 non-null   object
+11   stroke             5110 non-null   int64
+dtypes: float64(3), int64(4), object(5)
+memory usage: 479.2+ KB
+\end{verbatim}
+\end{outputbox}
+
+\subsection{Check for Cells with Only Whitespace}
+
+\begin{lstlisting}[style=pythonstyle]
+whitespace_mask = df.applymap(lambda x: isinstance(x, str) and x.strip() == "")
+whitespace_count = whitespace_mask.sum()
+print(whitespace_count)
+\end{lstlisting}
+
+\begin{commentbox}
+Every column has 0 cells containing only whitespace. No action is needed for whitespace handling in this dataset.
+\end{commentbox}
+
+\subsection{Count Zeros in Each Numerical Column}
+
+\begin{lstlisting}[style=pythonstyle]
+dis = nummeric_cols
+zero_counts = (df[dis] == 0).sum()
+zero_counts = zero_counts[zero_counts > 0]
+print("Numerical columns with zero values:")
+print(zero_counts)
+\end{lstlisting}
+
+\begin{commentbox}
+None of the numerical columns contain zeros. This is desirable for health metrics like \texttt{bmi}, \texttt{age}, or \texttt{avg\_glucose\_level}, where a zero would indicate missing or invalid data.
+\end{commentbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Missing Value}
+
+\subsection{Check Missing Value}
+
+\begin{lstlisting}[style=pythonstyle]
+null_count = df.isnull().sum()
+null_percentage = (df.isnull().sum() / len(df)) * 100
+missing_data = pd.DataFrame({
+    "Missing Values": null_count,
+    "Percentage (%)": null_percentage.round(2)
+})
+missing_data = missing_data[missing_data["Missing Values"] > 0]
+\end{lstlisting}
+
+\begin{outputbox}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Column} & \textbf{Missing Values} & \textbf{Percentage (\%)} \\
+\midrule
+bmi & 201 & 3.93 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\subsection{Remove Missing Value}
+
+\begin{lstlisting}[style=pythonstyle]
+df1 = df.copy()
+df1.dropna(axis=1, inplace=True)
+\end{lstlisting}
+
+\subsection{Imputation by Mean / Median}
+
+\begin{lstlisting}[style=pythonstyle]
+df["bmi"].fillna(df["bmi"].median(), inplace=True)
+null_count = df.isnull().sum()
+null_percentage = (df.isnull().sum() / len(df)) * 100
+missing_data = pd.DataFrame({
+    "Missing Values": null_count,
+    "Percentage (%)": null_percentage.round(2)
+})
+missing_data = missing_data[missing_data["Missing Values"] > 0]
+print(missing_data)
+\end{lstlisting}
+
+\begin{outputbox}
+\texttt{Empty DataFrame \quad Columns: [Missing Values, Percentage (\%)]\quad Index: []}
+\end{outputbox}
+
+\subsection{Regression-Based Missing Value Imputation}
+
+\begin{lstlisting}[style=pythonstyle]
+df_R = df.copy()
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+le = LabelEncoder()
+for i in df_R.columns:
+    if df_R[i].dtypes == "object":
+        df_R[i] = le.fit_transform(df_R[i])
+
+train_data = df_R[df_R["bmi"].notnull()]
+test_data  = df_R[df_R["bmi"].isnull()]
+X_train = train_data.drop("bmi", axis=1)
+y_train = train_data["bmi"]
+x_test  = test_data.drop("bmi", axis=1)
+
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X_train, y_train)
+predict = model.predict(x_test)
+df_R.loc[df_R["bmi"].isnull(), "bmi"] = predict
+\end{lstlisting}
+
+\begin{interpretbox}
+Missing \texttt{bmi} values were successfully predicted using other features as independent variables. Regression imputation preserves the overall data trend and avoids bias introduced by mean/median imputation.
+\end{interpretbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Duplicated Value}
+
+\subsection{Check Duplicated Value}
+
+\begin{lstlisting}[style=pythonstyle]
+df.duplicated().sum()
+\end{lstlisting}
+
+\begin{outputbox}
+\texttt{np.int64(0)}
+\end{outputbox}
+
+\begin{commentbox}
+There are zero duplicated rows in the DataFrame â€” the dataset is clean with respect to duplication.
+\end{commentbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Remove Redundant Feature}
+
+\begin{lstlisting}[style=pythonstyle]
+df.drop(["id"], axis=1, inplace=True)
+\end{lstlisting}
+
+The \texttt{id} column is a unique identifier and carries no predictive value, so it is safely removed.
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Descriptive Statistics}
+
+\subsection{Mean}
+The mean (average) is the sum of all observations divided by the total number of observations:
+\[
+\mu = \frac{1}{N} \sum_{i=1}^{N} x_i
+\]
+
+\subsection{Variance}
+The variance measures how far the data values spread from the mean:
+\[
+\sigma^2 = \frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2
+\]
+
+\subsection{Standard Deviation}
+The standard deviation is the square root of the variance, expressed in the same units as the data:
+\[
+\sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_i - \mu)^2}
+\]
+
+\subsection{Minimum \& Maximum}
+\[
+\min(X) = \min\{x_1, x_2, \ldots, x_N\} \qquad
+\max(X) = \max\{x_1, x_2, \ldots, x_N\}
+\]
+
+\subsection{Percentiles \& Quartiles}
+The $k$-th percentile is defined as:
+\[
+P_k = \frac{k}{100} \times (n + 1)
+\]
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\textbf{Quartile} & \textbf{Percentile} & \textbf{Description} \\
+\midrule
+$Q_1$ & 25th & Lower quartile \\
+$Q_2$ & 50th & Median \\
+$Q_3$ & 75th & Upper quartile \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[style=pythonstyle]
+desc = df.select_dtypes(include="number").describe().T
+sns.set_theme(style="whitegrid")
+plt.figure(figsize=(12, 6))
+sns.heatmap(desc, annot=True, cmap="YlGnBu", fmt=".2f",
+            linewidths=0.5, cbar_kws={"shrink": 0.8, "label": "Scale"})
+plt.title("Descriptive Statistics (Numeric Columns Only)",
+          fontsize=16, fontweight="bold", pad=15)
+plt.yticks(rotation=0)
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_1.png}
+    \caption{Dataset head â€” first 5 rows (auto-matched)}
+\end{figure}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Discretization}
+
+\begin{lstlisting}[style=pythonstyle]
+def age_discretization(age):
+    if age < 1:
+        return "Infant (<1 yr)"
+    elif age < 13:
+        return "Child (1-12 yrs)"
+    elif age < 20:
+        return "Teenager (13-19 yrs)"
+    elif age < 60:
+        return "Adult (20-59 yrs)"
+    else:
+        return "Senior (60+ yrs)"
+
+df2["age"] = df2["age"].apply(age_discretization)
+\end{lstlisting}
+
+The age column is transformed from a continuous numerical variable into meaningful categorical age groups, making downstream analysis more interpretable.
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Outlier Detection}
+
+\subsection{Z-Score Method}
+
+A data point is considered an outlier when its Z-score exceeds a threshold of $\pm 3$:
+\[
+Z = \frac{X - \mu}{\sigma} \qquad |Z| > 3 \implies X \text{ is an outlier}
+\]
+
+\begin{lstlisting}[style=pythonstyle]
+df3 = df.copy()
+def detect_outliers_zscore(df3, threshold=3):
+    outlier_info  = {}
+    outlier_info1 = {}
+    for col in nummeric_cols:
+        mean    = df3[col].mean()
+        std     = df3[col].std()
+        z_scores = (df3[col] - mean) / std
+        outliers = df3[np.abs(z_scores) > threshold][col]
+        outlier_info1[col] = len(outliers)
+        if not outliers.empty:
+            outlier_info[col] = outliers.tolist()
+    return outlier_info, outlier_info1
+
+zscore_outliers, zscore_counts = detect_outliers_zscore(df)
+\end{lstlisting}
+
+\begin{outputbox}[Z-Score Outlier Summary]
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Feature} & \textbf{Number of Outliers} \\
+\midrule
+\texttt{avg\_glucose\_level} & 49 \\
+\texttt{bmi} & 59 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\subsection{Remove Outliers Using Z-Score}
+
+\begin{lstlisting}[style=pythonstyle]
+threshold = 3
+outlier_indices = set()
+for col in nummeric_cols:
+    mean  = df3[col].mean()
+    std   = df3[col].std()
+    z_score = (df3[col] - mean) / std
+    outliers = df3[np.abs(z_score) > threshold].index
+    outlier_indices.update(outliers)
+
+df_clean = df3.drop(index=outlier_indices)
+print("Original data shape:", df3.shape)
+print("Shape after outlier removal:", df_clean.shape)
+\end{lstlisting}
+
+\begin{outputbox}
+\texttt{Original data shape: (5110, 11)}\\
+\texttt{Shape after outlier removal: (5002, 11)}
+\end{outputbox}
+
+\begin{commentbox}
+After outlier detection, 108 extreme observations were removed, reducing the dataset from 5,110 to 5,002 records. This step improves statistical accuracy by minimizing the influence of anomalous values.
+\end{commentbox}
+
+\subsection{Replace Outliers with Median (Z-Score)}
+
+\begin{lstlisting}[style=pythonstyle]
+df4 = df.copy()
+threshold = 3
+for col in nummeric_cols:
+    mean   = df4[col].mean()
+    median = df4[col].median()
+    std    = df4[col].std()
+    z_score = (df4[col] - mean) / std
+    df4.loc[np.abs(z_score) > threshold, col] = median
+print("Outliers replaced with median")
+\end{lstlisting}
+
+\subsection{IQR Method (Interquartile Range)}
+
+\[
+\text{IQR} = Q_3 - Q_1
+\]
+\[
+\text{Lower Bound} = Q_1 - 1.5 \times \text{IQR} \qquad
+\text{Upper Bound} = Q_3 + 1.5 \times \text{IQR}
+\]
+\[
+X < \text{Lower Bound} \quad \text{or} \quad X > \text{Upper Bound} \implies X \text{ is an outlier}
+\]
+
+\begin{lstlisting}[style=pythonstyle]
+df5 = df.copy()
+outliers_dict = {}
+for col in nummeric_cols:
+    Q1  = df5[col].quantile(0.25)
+    Q3  = df5[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+    outliers = df5[(df5[col] < lower_bound) | (df5[col] > upper_bound)]
+    if not outliers.empty:
+        outliers_dict[col] = outliers
+        print(f"Column: {col}, Outliers found: {len(outliers)}")
+\end{lstlisting}
+
+\begin{outputbox}[IQR Outlier Summary]
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Column} & \textbf{Outliers Found} \\
+\midrule
+\texttt{avg\_glucose\_level} & 627 \\
+\texttt{bmi} & 126 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\subsection{Remove Outliers Using IQR}
+
+\begin{lstlisting}[style=pythonstyle]
+Q1 = df3[nummeric_cols].quantile(0.25)
+Q3 = df3[nummeric_cols].quantile(0.75)
+IQR = Q3 - Q1
+df_clean = df3[~((df3[nummeric_cols] < (Q1 - 1.5 * IQR)) |
+                  (df3[nummeric_cols] > (Q3 + 1.5 * IQR))).any(axis=1)]
+print("Shape after outlier removal:", df_clean.shape)
+\end{lstlisting}
+
+\begin{outputbox}
+\texttt{Shape after outlier removal: (4391, 11)}
+\end{outputbox}
+
+\subsection{Replace Outliers with Median (IQR Method)}
+
+\begin{lstlisting}[style=pythonstyle]
+def replace_outliers_with_median(df):
+    df_copy = df.copy()
+    for col in nummeric_cols:
+        Q1  = df_copy[col].quantile(0.25)
+        Q3  = df_copy[col].quantile(0.75)
+        IQR = Q3 - Q1
+        lower_bound  = Q1 - 1.5 * IQR
+        upper_bound  = Q3 + 1.5 * IQR
+        median_value = df_copy[col].median()
+        df_copy[col] = np.where(
+            (df_copy[col] < lower_bound) | (df_copy[col] > upper_bound),
+            median_value, df_copy[col])
+    return df_copy
+
+df_cleaned = replace_outliers_with_median(df)
+print("Shape after outlier replace median:", df_cleaned.shape)
+\end{lstlisting}
+
+\subsection{Outlier Detection via Visualization}
+
+\begin{lstlisting}[style=pythonstyle]
+sns.set(style="whitegrid")
+df[nummeric_cols].plot(
+    kind="box", subplots=True, layout=(4, 4), figsize=(15, 10),
+    patch_artist=True,
+    boxprops=dict(facecolor="lightgreen", color="navy"),
+    whiskerprops=dict(color="black", linestyle="-"),
+    capprops=dict(color="black"),
+    medianprops=dict(color="orange", linewidth=2),
+    flierprops=dict(marker="o", color="gold", markersize=5, alpha=0.75),
+    title="Box plots for Numerical Columns"
+)
+plt.suptitle("Box Plots for Numerical Columns", fontsize=16, fontweight="bold")
+plt.tight_layout(rect=[0, 0, 1, 0.95])
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_2.png}
+    \caption{Missing value summary before imputation (auto-matched)}
+\end{figure}
+
+\begin{commentbox}
+\begin{itemize}
+    \item \textbf{Age} is well-distributed with no major outlier issues.
+    \item \textbf{avg\_glucose\_level} and \textbf{BMI} contain many upper outliers, which may need to be handled (removed, capped, or transformed) depending on the analysis goals.
+    \item These outliers could represent genuine extreme medical cases (important to keep when studying health risks) or data entry errors (to be cleaned).
+\end{itemize}
+\end{commentbox}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Binning Method}
+
+\begin{lstlisting}[style=pythonstyle]
+df7 = df.copy()
+df7["age_bin"]        = pd.cut(df7["age"], bins=10)
+df7["age_bin_mean"]   = df7.groupby("age_bin")["age"].transform("mean")
+df7["age_bin_median"] = df7.groupby("age_bin")["age"].transform("median")
+df7["age_bin_max"]    = df7.groupby("age_bin")["age"].transform("max")
+df7["age_bin_min"]    = df7.groupby("age_bin")["age"].transform("min")
+\end{lstlisting}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Encoding}
+
+\begin{lstlisting}[style=pythonstyle]
+from sklearn.preprocessing import LabelEncoder
+le = LabelEncoder()
+for i in df.columns:
+    if df[i].dtype == "object":
+        df[i] = le.fit_transform(df[i])
+df.head(5)
+\end{lstlisting}
+
+Label Encoding converts each categorical string value into an integer, making the data suitable for machine learning algorithms.
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Data Visualization}
+
+\subsection{Visualization of Categorical Data}
+
+\begin{lstlisting}[style=pythonstyle]
+object_cols  = ["gender","age","ever_married","work_type",
+                "Residence_type","smoking_status","hypertension","heart_disease"]
+numeric_cols = ["age", "avg_glucose_level", "bmi"]
+sns.set_theme(style="whitegrid")
+palette = sns.color_palette("mako")
+
+for i in range(0, len(object_cols), 2):
+    plt.figure(figsize=(14, 4))
+    for j in range(2):
+        if i + j < len(object_cols):
+            plt.subplot(1, 2, j + 1)
+            col_name = object_cols[i + j]
+            total = len(df2[object_cols])
+            ax = sns.countplot(x=df2[col_name], palette=palette,
+                               alpha=0.9, edgecolor="black")
+            for container in ax.containers:
+                ax.bar_label(container, fontsize=10, color="black")
+            plt.title(f"Distribution of {col_name}",
+                      fontsize=14, fontweight="bold")
+            plt.xlabel(col_name, fontsize=12)
+            plt.ylabel("Count", fontsize=12)
+            plt.xticks(rotation=30, ha="right")
+    plt.tight_layout()
+    plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_2.png}
+    \caption{Dataset column types and memory info (auto-matched)}
+\end{figure}
+
+\subsection{Visualization of Numerical Data}
+
+\begin{lstlisting}[style=pythonstyle]
+for i in nummeric_cols:
+    plt.figure(figsize=(10, 4))
+    plt.subplot(1, 2, 1)
+    sns.histplot(df[i], kde=True, color="salmon")
+    plt.title("Histogram")
+    plt.subplot(1, 2, 2)
+    sns.kdeplot(df[i], fill=True)
+    plt.title("KDE Plot")
+    plt.suptitle(f"{i}", fontsize=16)
+    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_7.png}
+    \caption{Numerical feature histogram and KDE plots}
+\end{figure}
+
+% â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+\section{Normalization Methods}
+
+\subsection{Min-Max Normalization}
+
+Min-Max Normalization scales data to a fixed range, usually $[0, 1]$:
+\[
+X' = \frac{X - X_{\min}}{X_{\max} - X_{\min}}
+\]
+where $X$ is the original value, $X_{\min}$ and $X_{\max}$ are the feature's minimum and maximum, and $X'$ is the normalized value.
+
+\begin{lstlisting}[style=pythonstyle]
+for column in x.columns:
+    col_min = x[column].min()
+    col_max = x[column].max()
+    x[column] = (x[column] - col_min) / (col_max - col_min)
+x.head(5)
+\end{lstlisting}
+
+\subsection{Z-Score Normalization}
+
+Z-score normalization transforms data to have mean 0 and standard deviation 1:
+\[
+Z = \frac{X - \mu}{\sigma}
+\]
+where $\mu$ is the feature mean and $\sigma$ is the standard deviation.
+
+\begin{lstlisting}[style=pythonstyle]
+Z = (x - x.mean()) / x.std()
+Z
+\end{lstlisting}
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  CHAPTER 2 â€“ APRIORI ALGORITHM
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+\chapter{Apriori Algorithm}
+
+\begin{tcolorbox}[colback=boxbg, colframe=accentcyan, arc=4pt, boxrule=0.8pt]
+\textbf{Q2:} A supermarket transaction dataset \textbf{Groceries\_data.csv} containing transaction IDs and items bought.
+\begin{enumerate}[label=\textcolor{accentcyan}{\arabic*.}]
+    \item Preprocess the dataset to a one-hot encoded format suitable for association rule mining.
+    \item Use the \textbf{FP-Growth} algorithm to find frequent itemsets with minimum support of 0.1.
+    \item Generate association rules with minimum confidence of 0.3.
+    \item Interpret the top 5 association rules.
+    \item Visualize the rules using a heatmap of confidence.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Import Important Python Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mlxtend.preprocessing import TransactionEncoder
+import warnings
+warnings.filterwarnings("ignore")
+\end{lstlisting}
+
+\section{Load Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+df = pd.read_csv('/content/Groceries data.csv')
+df.head()
+\end{lstlisting}
+
+\section{Prepare Data for Apriori Algorithm}
+
+\begin{lstlisting}[style=pythonstyle]
+transaction = df.groupby('Member_number')['itemDescription'].apply(list)\
+                .values.tolist()
+te     = TransactionEncoder()
+te_ary = te.fit(transaction).transform(transaction)
+df1    = pd.DataFrame(te_ary, columns=te.columns_)
+\end{lstlisting}
+
+\section{Generate Frequent Itemsets and Association Rules}
+
+The three key metrics used in association rule mining are:
+
+\[
+\text{Support}(X) = \frac{|\text{transactions containing } X|}{|\text{total transactions}|}
+\]
+
+\[
+\text{Confidence}(X \Rightarrow Y) = \frac{\text{Support}(X \cup Y)}{\text{Support}(X)}
+\]
+
+\[
+\text{Lift}(X \Rightarrow Y) = \frac{\text{Support}(X \cup Y)}{\text{Support}(X) \times \text{Support}(Y)}
+\]
+
+\begin{lstlisting}[style=pythonstyle]
+from mlxtend.frequent_patterns import apriori, fpgrowth, association_rules
+
+transaction1 = apriori(df1, min_support=0.1, use_colnames=True)
+rules  = association_rules(transaction1, metric='confidence', min_threshold=0.3)
+rule1  = rule[['antecedents','consequents','support','confidence','lift']]
+rule1.head()
+\end{lstlisting}
+
+\begin{outputbox}[Top Association Rules]
+\begin{center}
+\begin{tabular}{clcrr}
+\toprule
+\textbf{\#} & \textbf{Antecedents} & \textbf{Consequents} & \textbf{Support} & \textbf{Confidence} \\
+\midrule
+0 & (bottled water)    & (whole milk)        & 0.1124 & 0.5258 \\
+1 & (other vegetables) & (rolls/buns)        & 0.1467 & 0.3896 \\
+2 & (rolls/buns)       & (other vegetables)  & 0.1467 & 0.4197 \\
+3 & (other vegetables) & (soda)              & 0.1242 & 0.3297 \\
+4 & (soda)             & (other vegetables)  & 0.1242 & 0.3961 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\section{Visualize Top Frequent Items}
+
+\begin{lstlisting}[style=pythonstyle]
+item_fre = df1.sum().sort_values(ascending=False)
+plt.figure(figsize=(8, 4))
+ax = sns.barplot(y=item_fre.head(10).index, x=item_fre.head(10).values)
+for container in ax.containers:
+    ax.bar_label(container, fontsize=11, color='black', padding=3)
+plt.title('Top 10 Frequent Items')
+plt.xlabel('Frequency')
+plt.ylabel('Items')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_3.png}
+    \caption{Descriptive statistics heatmap (numeric columns) (auto-matched)}
+\end{figure}
+
+\section{Scatter Plot of Rules (Support vs Confidence)}
+
+\begin{lstlisting}[style=pythonstyle]
+plt.figure(figsize=(8, 6))
+scatter = plt.scatter(rules['support'], rules['confidence'],
+                      c=rules['lift'], cmap='viridis', alpha=0.7)
+plt.colorbar(scatter, label='Lift')
+plt.xlabel('Support')
+plt.ylabel('Confidence')
+plt.title('Scatter Plot of Association Rules')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_11.png}
+    \caption{Support vs Confidence scatter â€” Apriori}
+\end{figure}
+
+\section{Heatmap of Confidence for Selected Rules}
+
+\begin{lstlisting}[style=pythonstyle]
+rules['antecedents_str'] = rules['antecedents'].apply(lambda x: ', '.join(list(x)))
+rules['consequents_str'] = rules['consequents'].apply(lambda x: ', '.join(list(x)))
+
+top_ants = rules.groupby('antecedents_str')['support'].sum().nlargest(10).index
+top_cons = rules.groupby('consequents_str')['support'].sum().nlargest(10).index
+filtered = rules[(rules['antecedents_str'].isin(top_ants)) &
+                 (rules['consequents_str'].isin(top_cons))]
+
+heatmap_data = filtered.pivot(
+    index='antecedents_str', columns='consequents_str', values='confidence')
+
+plt.figure(figsize=(12, 8))
+sns.heatmap(heatmap_data, annot=True, cmap='YlGnBu',
+            linewidths=0.5, cbar_kws={'label': 'Confidence'})
+plt.title('Heatmap of Confidence for Top Association Rules')
+plt.xlabel('Consequents')
+plt.ylabel('Antecedents')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_12.png}
+    \caption{Confidence heatmap â€” top Apriori rules}
+\end{figure}
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  CHAPTER 3 â€“ FREQUENT PATTERN MINING (FP-Growth)
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+\chapter{Algorithms to Mine Frequent Patterns}
+
+\section{Import Important Python Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from mlxtend.preprocessing import TransactionEncoder
+import warnings
+warnings.filterwarnings("ignore")
+\end{lstlisting}
+
+\section{Load Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+df = pd.read_csv('/content/Groceries data.csv')
+df.head()
+\end{lstlisting}
+
+\section{Prepare Data for Frequent Patterns Algorithm}
+
+\begin{lstlisting}[style=pythonstyle]
+transaction = df.groupby('Member_number')['itemDescription'].apply(list)\
+                .values.tolist()
+te     = TransactionEncoder()
+te_ary = te.fit(transaction).transform(transaction)
+df1    = pd.DataFrame(te_ary, columns=te.columns_)
+\end{lstlisting}
+
+\section{Generate Frequent Itemsets and Association Rules}
+
+\begin{lstlisting}[style=pythonstyle]
+from mlxtend.frequent_patterns import apriori, fpgrowth, association_rules
+
+transaction1 = fpgrowth(df1, min_support=0.1, use_colnames=True)
+rules  = association_rules(transaction1, metric='confidence', min_threshold=0.3)
+rule1  = rule[['antecedents','consequents','support','confidence','lift']]
+rule1.head()
+\end{lstlisting}
+
+\section{Visualize Top Frequent Items}
+
+\begin{lstlisting}[style=pythonstyle]
+item_fre = df1.sum().sort_values(ascending=False)
+plt.figure(figsize=(8, 4))
+ax = sns.barplot(y=item_fre.head(10).index, x=item_fre.head(10).values)
+for container in ax.containers:
+    ax.bar_label(container, fontsize=11, color='black', padding=3)
+plt.title('Top 10 Frequent Items')
+plt.xlabel('Frequency')
+plt.ylabel('Items')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_4.png}
+    \caption{Z-score outlier counts per feature (auto-matched)}
+\end{figure}
+
+\section{Scatter Plot of Rules (Support vs Confidence)}
+
+\begin{lstlisting}[style=pythonstyle]
+plt.figure(figsize=(8, 6))
+scatter = plt.scatter(rules['support'], rules['confidence'],
+                      c=rules['lift'], cmap='viridis', alpha=0.7)
+plt.colorbar(scatter, label='Lift')
+plt.xlabel('Support')
+plt.ylabel('Confidence')
+plt.title('Scatter Plot of Association Rules')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_5.png}
+    \caption{Box plots for all numerical columns (auto-matched)}
+\end{figure}
+
+\section{Heatmap of Confidence for Selected Rules}
+
+\begin{lstlisting}[style=pythonstyle]
+rules['antecedents_str'] = rules['antecedents'].apply(lambda x: ', '.join(list(x)))
+rules['consequents_str'] = rules['consequents'].apply(lambda x: ', '.join(list(x)))
+top_ants = rules.groupby('antecedents_str')['support'].sum().nlargest(10).index
+top_cons = rules.groupby('consequents_str')['support'].sum().nlargest(10).index
+filtered = rules[(rules['antecedents_str'].isin(top_ants)) &
+                 (rules['consequents_str'].isin(top_cons))]
+heatmap_data = filtered.pivot(
+    index='antecedents_str', columns='consequents_str', values='confidence')
+plt.figure(figsize=(12, 8))
+sns.heatmap(heatmap_data, annot=True, cmap='YlGnBu',
+            linewidths=0.5, cbar_kws={'label': 'Confidence'})
+plt.title('Heatmap of Confidence for Top Association Rules')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_6.png}
+    \caption{Categorical feature distributions (count plots) (auto-matched)}
+\end{figure}
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  CHAPTER 4 â€“ CLUSTER ANALYSIS
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+\chapter{Cluster Analysis}
+
+\begin{tcolorbox}[colback=boxbg, colframe=accentcyan, arc=4pt, boxrule=0.8pt]
+\textbf{Q4:} A researcher generates a 2D dataset of 600 points using Gaussian blobs with added noise. The goal is to cluster the dataset using DBSCAN and Gaussian Mixture Models (GMM).
+\begin{enumerate}[label=\textcolor{accentcyan}{\arabic*.}]
+    \item Generate the dataset using \texttt{make\_blobs} (600 samples, 2 features, suitable clusters, added noise).
+    \item Apply DBSCAN to the dataset.
+    \item Apply Gaussian Mixture Models (GMM) to the same dataset.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{DBSCAN}
+
+\subsection{Importing Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.cluster import DBSCAN
+from sklearn import metrics
+from sklearn.datasets import make_blobs
+from sklearn.preprocessing import StandardScaler
+from sklearn import datasets
+\end{lstlisting}
+
+\subsection{Preparing Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+X, y_true = make_blobs(n_samples=300, centers=4,
+                        cluster_std=0.50, random_state=0)
+\end{lstlisting}
+
+A dataset of 300 points grouped into 4 visible clusters is created using \texttt{make\_blobs}.
+
+\subsection{Applying DBSCAN Clustering}
+
+\begin{lstlisting}[style=pythonstyle]
+db = DBSCAN(eps=0.3, min_samples=10).fit(X)
+core_samples_mask = np.zeros_like(db.labels_, dtype=bool)
+core_samples_mask[db.core_sample_indices_] = True
+labels    = db.labels_
+n_clusters_ = len(set(labels)) - (1 if -1 in labels else 0)
+unique_labels = set(labels)
+colors = ['y', 'b', 'g', 'r']
+
+for k, col in zip(unique_labels, colors):
+    if k == -1:
+        col = 'k'
+    class_member_mask = (labels == k)
+    xy = X[class_member_mask & core_samples_mask]
+    plt.plot(xy[:, 0], xy[:, 1], 'o', markerfacecolor=col,
+             markeredgecolor='k', markersize=6)
+    xy = X[class_member_mask & ~core_samples_mask]
+    plt.plot(xy[:, 0], xy[:, 1], 'o', markerfacecolor=col,
+             markeredgecolor='k', markersize=6)
+
+plt.title('number of clusters: %d' % n_clusters_)
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_16.png}
+    \caption{DBSCAN clustering scatter plot}
+\end{figure}
+
+\subsection{Evaluation Metrics for DBSCAN}
+
+\begin{lstlisting}[style=pythonstyle]
+sc  = metrics.silhouette_score(X, labels)
+ari = adjusted_rand_score(y_true, labels)
+print("Silhouette Coefficient: %0.2f" % sc)
+print("Adjusted Rand Index: %0.2f"   % ari)
+\end{lstlisting}
+
+\begin{outputbox}[Evaluation Results]
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Silhouette Coefficient & 0.13 \\
+Adjusted Rand Index    & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\section{Gaussian Mixture Models (GMM)}
+
+\subsection{Importing Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn import datasets
+from sklearn.mixture import GaussianMixture
+\end{lstlisting}
+
+\subsection{Preparing Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+wine = datasets.load_wine()
+X    = wine.data[:, :2]   # Use first two features for 2D visualization
+\end{lstlisting}
+
+\subsection{Fitting GMM with Different Covariance Types}
+
+\begin{lstlisting}[style=pythonstyle]
+n_components      = 2
+covariance_types  = ['full', 'tied', 'diag', 'spherical']
+
+gmm_models = {cov_type: GaussianMixture(n_components=n_components,
+                                         covariance_type=cov_type)
+              for cov_type in covariance_types}
+
+for cov_type, gmm_model in gmm_models.items():
+    gmm_model.fit(X)
+
+covariances = {cov_type: gmm_model.covariances_
+               for cov_type, gmm_model in gmm_models.items()}
+
+predictions = {cov_type: gmm_model.predict(X)
+               for cov_type, gmm_model in gmm_models.items()}
+\end{lstlisting}
+
+\subsection{Visualization of Clusters}
+
+\begin{lstlisting}[style=pythonstyle]
+plt.figure(figsize=(12, 8))
+for i, (cov_type, gmm_model) in enumerate(gmm_models.items(), 1):
+    plt.subplot(2, 2, i)
+    plt.scatter(X[:, 0], X[:, 1], c=predictions[cov_type],
+                cmap='viridis', edgecolors='k', s=40)
+    plt.title(f'GMM Clustering with {cov_type} Covariance')
+    plt.xlabel('Feature 1')
+    plt.ylabel('Feature 2')
+    plt.colorbar()
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_18.png}
+    \caption{GMM clustering â€” 4 covariance types}
+\end{figure}
+
+\begin{interpretbox}
+The plots show how different covariance types affect GMM clustering results:
+\begin{itemize}
+    \item \textbf{Full} â€” each cluster has its own general covariance matrix; most flexible.
+    \item \textbf{Tied} â€” all clusters share the same covariance shape.
+    \item \textbf{Diagonal} â€” assumes no correlation between features within a cluster.
+    \item \textbf{Spherical} â€” all clusters are treated as equal in size and shape (isotropic).
+\end{itemize}
+\end{interpretbox}
+
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+%  CHAPTER 5 â€“ DATA MINING ALGORITHMS
+% â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+\chapter{Data Mining Algorithms}
+
+\begin{tcolorbox}[colback=boxbg, colframe=accentcyan, arc=4pt, boxrule=0.8pt]
+\textbf{Q5:} Generate a synthetic dataset for binary classification using 500 samples and 2 features.
+\begin{enumerate}[label=\textcolor{accentcyan}{\arabic*.}]
+    \item Split the dataset into training (70\%) and testing (30\%) sets.
+    \item Train the following classifiers: Decision Tree, KNN, Gaussian Naive Bayes.
+    \item Evaluate each classifier using accuracy on the test set.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Import Important Python Libraries}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
+from sklearn.tree      import DecisionTreeClassifier, plot_tree
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics   import classification_report, confusion_matrix
+from sklearn.model_selection import cross_val_score
+\end{lstlisting}
+
+\section{Load Dataset}
+
+\begin{lstlisting}[style=pythonstyle]
+from sklearn.datasets import make_classification
+X, y = make_classification(
+    n_samples=500,
+    n_features=2,
+    n_informative=2,
+    n_redundant=0,
+    n_clusters_per_class=1,
+    random_state=42
+)
+df = pd.DataFrame(X, columns=['Feature1', 'Feature2'])
+df['Target'] = y
+df.head()
+\end{lstlisting}
+
+\section{Training the Model}
+
+\begin{lstlisting}[style=pythonstyle]
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=24)
+\end{lstlisting}
+
+\section{Decision Tree Classifier}
+
+\begin{lstlisting}[style=pythonstyle]
+clf = DecisionTreeClassifier()
+clf.fit(X_train, y_train)
+y_pred_dt = clf.predict(X_test)
+print(classification_report(y_test, y_pred_dt))
+\end{lstlisting}
+
+\begin{outputbox}[Decision Tree Classification Report]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+0             & 0.93 & 0.96 & 0.95 & 45 \\
+1             & 0.96 & 0.95 & 0.95 & 55 \\
+\midrule
+accuracy      &      &      & 0.95 & 100 \\
+macro avg     & 0.95 & 0.95 & 0.95 & 100 \\
+weighted avg  & 0.95 & 0.95 & 0.95 & 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\begin{lstlisting}[style=pythonstyle]
+conf_matrix1 = confusion_matrix(y_test, y_pred_dt)
+plt.figure(figsize=(8, 6))
+sns.heatmap(conf_matrix1, annot=True, fmt='g', cmap='Blues', cbar=False)
+plt.title('Confusion Matrix Heatmap', pad=20)
+plt.xlabel('Predicted Labels')
+plt.ylabel('True Labels')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_19.png}
+    \caption{Decision Tree confusion matrix}
+\end{figure}
+
+\section{K-Nearest Neighbor}
+
+\begin{lstlisting}[style=pythonstyle]
+k_range  = range(1, 21)
+cv_score = []
+for k in k_range:
+    knn   = KNeighborsClassifier(n_neighbors=k)
+    score = cross_val_score(knn, X, y, cv=5, scoring='accuracy')
+    cv_score.append(score.mean())
+
+plt.figure(figsize=(8, 5))
+plt.plot(k_range, cv_score, marker='o')
+plt.title("k-NN Cross-Validation Accuracy vs k")
+plt.xlabel("Number of Neighbors: k")
+plt.ylabel("Cross-Validated Accuracy")
+plt.grid(True)
+plt.show()
+
+best_k = k_range[np.argmax(cv_score)]
+print(f"Best k from cross-validation: {best_k}")
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{images/gen_20.png}
+    \caption{KNN cross-validation accuracy vs k}
+\end{figure}
+
+\begin{lstlisting}[style=pythonstyle]
+kn = KNeighborsClassifier()
+kn.fit(X_train, y_train)
+y_pred_kn = kn.predict(X_test)
+print(classification_report(y_test, y_pred_kn))
+\end{lstlisting}
+
+\begin{outputbox}[KNN Classification Report]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+0            & 0.98 & 0.93 & 0.95 & 45 \\
+1            & 0.95 & 0.98 & 0.96 & 55 \\
+\midrule
+accuracy     &      &      & 0.96 & 100 \\
+macro avg    & 0.96 & 0.96 & 0.96 & 100 \\
+weighted avg & 0.96 & 0.96 & 0.96 & 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\section{Naive Bayes Classifier}
+
+\begin{lstlisting}[style=pythonstyle]
+nb = GaussianNB()
+nb.fit(X_train, y_train)
+y_pred_nb = nb.predict(X_test)
+print(classification_report(y_test, y_pred_nb))
+\end{lstlisting}
+
+\begin{outputbox}[Naive Bayes Classification Report]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+0            & 0.98 & 0.93 & 0.95 & 45 \\
+1            & 0.95 & 0.98 & 0.96 & 55 \\
+\midrule
+accuracy     &      &      & 0.96 & 100 \\
+macro avg    & 0.96 & 0.96 & 0.96 & 100 \\
+weighted avg & 0.96 & 0.96 & 0.96 & 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{outputbox}
+
+\begin{tcolorbox}[colback=boxbg, colframe=accentcyan, arc=4pt, boxrule=0.8pt,
+                  title=\textbf{Classifier Comparison Summary}, colbacktitle=primaryblue,
+                  fonttitle=\small\sffamily\color{white}]
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Classifier} & \textbf{Accuracy} & \textbf{Macro F1} \\
+\midrule
+Decision Tree    & 0.95 & 0.95 \\
+K-Nearest Neighbor & 0.96 & 0.96 \\
+Gaussian Naive Bayes & 0.96 & 0.96 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All three classifiers perform excellently on this synthetic dataset, with KNN and Naive Bayes achieving the highest accuracy of 96\%.
+\end{tcolorbox}
+
+\end{document}
+
+
+

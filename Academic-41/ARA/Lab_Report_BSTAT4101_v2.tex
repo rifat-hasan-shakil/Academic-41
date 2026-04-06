@@ -1,0 +1,801 @@
+\documentclass[12pt, a4paper]{article}
+
+% ---------- Core ----------
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{lmodern} % Keeps Latin Modern for code (\ttfamily)
+\usepackage{mathpazo} % Changes main text and math to Palatino
+% ---------- Math ----------
+\usepackage{amsmath, amssymb}
+
+% ---------- Colors ----------
+\usepackage[dvipsnames, table]{xcolor}
+
+\definecolor{darkblue}{HTML}{1A365D}
+\definecolor{midblue}{HTML}{2B6CB0}
+\definecolor{lightblue}{HTML}{E2E8F0}
+\definecolor{accentred}{HTML}{C53030}
+\definecolor{codebg}{HTML}{F7FAFC}
+\definecolor{codeframe}{HTML}{E2E8F0}
+\definecolor{codefg}{HTML}{2D3748}
+\definecolor{codecomment}{HTML}{718096}
+\definecolor{codekeyword}{HTML}{3182CE}
+\definecolor{codefunction}{HTML}{2B6CB0}
+\definecolor{codestring}{HTML}{38A169}
+\definecolor{codenumber}{HTML}{D69E2E}
+\definecolor{outputbg}{HTML}{FFFFFF}
+\definecolor{outputframe}{HTML}{E2E8F0}
+\definecolor{roweven}{HTML}{F7FAFC}
+\definecolor{tableheader}{HTML}{2A4365}
+\definecolor{tableborder}{HTML}{CBD5E0}
+\definecolor{bodytext}{HTML}{1A202C}
+\definecolor{mutedtext}{HTML}{4A5568}
+\definecolor{qboxbg}{HTML}{F0F7FF}
+\definecolor{qboxframe}{HTML}{3182CE}
+\definecolor{findingbg}{HTML}{F0FFF4}
+\definecolor{findingframe}{HTML}{38A169}
+
+% ---------- Graphics ----------
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- Tables ----------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% ---------- Code Listings ----------
+\usepackage{listings}
+
+\lstdefinelanguage{Rcode}{
+  keywords={function,if,else,for,while,return,TRUE,FALSE,NULL,NA,library,require,in},
+  keywordstyle=\color{codekeyword}\bfseries,
+  ndkeywords={lm,glm,summary,anova,print,cat,c,data.frame,poly,fitted,
+              residuals,coef,exp,confint,AIC,predict,round,plot,abline,
+              qqnorm,qqline,png,dev.off,par,legend,grid,seq,lines,points,
+              paste,nrow,ncol,length,mean,sd,var,cor,cbind,rbind},
+  ndkeywordstyle=\color{codefunction},
+  sensitive=true,
+  comment=[l]{\#},
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  morestring=[b]",
+  morestring=[b]',
+  literate=
+    {<-}{{{\color{codefg}<-}}}2
+    {~}{{{\color{codefg}\textasciitilde}}}1
+    {0}{{\color{codenumber}0}}1 {1}{{\color{codenumber}1}}1
+    {2}{{\color{codenumber}2}}1 {3}{{\color{codenumber}3}}1
+    {4}{{\color{codenumber}4}}1 {5}{{\color{codenumber}5}}1
+    {6}{{\color{codenumber}6}}1 {7}{{\color{codenumber}7}}1
+    {8}{{\color{codenumber}8}}1 {9}{{\color{codenumber}9}}1,
+}
+
+\lstset{
+  language=Rcode,
+  basicstyle=\ttfamily\small\color{codefg},
+  backgroundcolor=\color{codebg},
+  frame=single,
+  framerule=0.8pt,
+  rulecolor=\color{codeframe},
+  xleftmargin=14pt,
+  xrightmargin=6pt,
+  framexleftmargin=10pt,
+  framexrightmargin=4pt,
+  framextopmargin=5pt,
+  framexbottommargin=5pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  aboveskip=8pt,
+  belowskip=4pt,
+  numbers=left,
+  numberstyle=\tiny\color{mutedtext},
+  numbersep=8pt,
+  keepspaces=true,
+}
+
+\lstdefinestyle{Routput}{
+  language={},
+  literate={},
+  basicstyle=\ttfamily\small\color{bodytext},
+  backgroundcolor=\color{outputbg},
+  frame=single,
+  framerule=0.5pt,
+  rulecolor=\color{outputframe},
+  xleftmargin=14pt,
+  xrightmargin=6pt,
+  framexleftmargin=8pt,
+  numbers=none,
+  breaklines=true,
+  aboveskip=2pt,
+  belowskip=8pt,
+  keepspaces=true,
+}
+
+% ---------- Page Style: footer only ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}   % no header line
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{\color{tableborder}\leaders\hrule height\footrulewidth\hfill}}
+\fancyfoot[C]{\small\color{mutedtext}\thepage}
+
+% Plain pages (TOC) also page-number only
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \fancyfoot[C]{\small\color{mutedtext}\thepage}
+}
+
+% ---------- Section Styling ----------
+\usepackage{titlesec}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{darkblue}}
+  {\color{accentred}\thesection.}{0.6em}{}
+  [\vspace{2pt}{\color{midblue}\rule{\linewidth}{1.2pt}}\vspace{2pt}]
+
+\titleformat{\subsection}{\normalfont\large\bfseries\color{darkblue}}
+  {\color{midblue}\thesubsection}{0.6em}{}
+  [\vspace{1pt}{\color{lightblue}\rule{\linewidth}{0.6pt}}]
+
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{accentred}}
+  {}{0pt}{}
+
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+
+% ---------- TOC Styling ----------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{darkblue}}
+\renewcommand{\cftsecfont}{\bfseries\color{darkblue}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{darkblue}}
+\renewcommand{\cftsubsecfont}{\color{bodytext}}
+\renewcommand{\cftsubsecpagefont}{\color{mutedtext}}
+\renewcommand{\cftsubsubsecfont}{\small\color{mutedtext}}
+\renewcommand{\cftsubsubsecpagefont}{\small\color{mutedtext}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{6pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+\setcounter{tocdepth}{3}       % show up to subsubsection in TOC
+\setcounter{secnumdepth}{3}
+
+% ---------- Hyperlinks ----------
+\usepackage[
+  colorlinks=true,
+  linkcolor=midblue,
+  urlcolor=midblue,
+  bookmarks=true,
+  pdftitle={Advanced Regression Analysis Lab Report},
+]{hyperref}
+
+% ---------- Colored Boxes ----------
+\usepackage[breakable, skins]{tcolorbox}
+
+\newtcolorbox{questionbox}{
+  enhanced, breakable,
+  colback=qboxbg, colframe=qboxframe,
+  boxrule=1pt, arc=4pt,
+  leftrule=5pt,
+  left=8pt, right=8pt, top=8pt, bottom=8pt,
+  before upper={\setstretch{1.3}},
+}
+
+\newtcolorbox{interpretbox}{
+  enhanced,
+  colback=findingbg, colframe=findingframe,
+  boxrule=0.7pt, arc=3pt,
+  leftrule=4pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={Interpretation},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=findingframe, colframe=findingframe, arc=2pt,
+                     top=2pt, bottom=2pt, left=4pt, right=4pt},
+  fonttitle=\small\bfseries\color{white},
+}
+
+\newtcolorbox{decisionbox}{
+  enhanced,
+  colback=white, colframe=accentred,
+  boxrule=0.7pt, arc=3pt,
+  leftrule=4pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+% ---------- Misc ----------
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small, labelfont={bf,color=darkblue}, textfont=it}
+
+\newcommand{\yhat}{\hat{y}}
+\newcommand{\betahat}{\hat{\beta}}
+
+% ============================================================
+\begin{document}
+\setstretch{1.15}
+\color{bodytext}
+
+% ============================================================
+%  TABLE OF CONTENTS
+% ============================================================
+\begin{center}
+  {\Large\bfseries\color{darkblue} Table of Contents}
+\end{center}
+\vspace{-6pt}
+{\color{midblue}\rule{\linewidth}{1.2pt}}
+\vspace{4pt}
+\tableofcontents
+\vspace{8pt}
+{\color{midblue}\rule{\linewidth}{0.5pt}}
+\newpage
+
+% ============================================================
+%  QUESTION 1
+% ============================================================
+\section{Question 1: Polynomial Regression Analysis}
+
+\begin{questionbox}
+\textbf{Problem Statement.}\enspace A random sample of size 12 was collected from a group of farmers. The variables are defined as follows and the collected data is given in the table below.
+
+\medskip
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Predictor variable} $x$: Fertilizer applied (kg/ha)
+  \item \textbf{Response variable} $y$: Crop yield (ton/ha), measured on 12 plots
+\end{itemize}
+
+\medskip
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{>{\centering\arraybackslash}p{1.2cm}
+                >{\centering\arraybackslash}p{2.8cm}
+                >{\centering\arraybackslash}p{2.8cm}}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}SL} &
+\textbf{\color{white}$x$ (kg/ha)} &
+\textbf{\color{white}$y$ (ton/ha)} \\\hline
+1  & 0   & 2.091 \\ 2  & 20  & 2.536 \\ 3  & 40  & 3.649 \\
+4  & 60  & 4.058 \\ 5  & 80  & 3.367 \\ 6  & 100 & 3.609 \\
+7  & 120 & 4.006 \\ 8  & 140 & 3.809 \\ 9  & 160 & 3.851 \\
+10 & 180 & 3.616 \\ 11 & 200 & 4.264 \\ 12 & 220 & 4.521 \\\hline
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Tasks:}
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
+  \item Fit a third degree polynomial model to these data.
+  \item Test for significance of regression.
+  \item Test the hypothesis $H_0\colon \beta_2 = 0$. Can the quadratic term be deleted from this equation?
+  \item Find the predictive values of $Y$.
+  \item Fit the model with \texttt{poly(x,3)} and check residuals (plot residuals vs.\ fitted, and QQ-plot).
+\end{enumerate}
+\end{questionbox}
+
+% ----------------------------------------------------------
+\subsection{Part (a) — Fit a Third Degree Polynomial Model}
+% ----------------------------------------------------------
+
+We fit the model:
+\[
+  \yhat \;=\; \beta_0 + \beta_1 x + \beta_2 x^2 + \beta_3 x^3
+\]
+using Ordinary Least Squares with \texttt{raw = TRUE} so the coefficients correspond directly to the raw polynomial terms.
+
+\begin{lstlisting}[caption={Fitting the 3rd Degree Polynomial Model}]
+x <- c(0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220)
+y <- c(2.091, 2.536, 3.649, 4.058, 3.367, 3.609,
+       4.006, 3.809, 3.851, 3.616, 4.264, 4.521)
+
+model3 <- lm(y ~ poly(x, 3, raw = TRUE))
+summary(model3)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Coefficients:
+                         Estimate   Std. Error  t value  Pr(>|t|)
+(Intercept)              2.034e+00  2.595e-01    7.839   5.05e-05 ***
+poly(x, 3, raw=TRUE)1    4.820e-02  1.069e-02    4.510   0.00198  **
+poly(x, 3, raw=TRUE)2   -4.149e-04  1.160e-04   -3.576   0.00723  **
+poly(x, 3, raw=TRUE)3    1.128e-06  3.461e-07    3.260   0.01153  *
+
+Residual standard error: 0.298 on 8 df
+Multiple R-squared: 0.8643,  Adjusted R-squared: 0.8134
+F-statistic: 16.98 on 3 and 8 DF,  p-value: 0.000788
+\end{lstlisting}
+
+\medskip
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lccccl}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Term} &
+\textbf{\color{white}Estimate} &
+\textbf{\color{white}Std.\ Error} &
+\textbf{\color{white}$t$-value} &
+\textbf{\color{white}$p$-value} &
+\textbf{\color{white}Sig.}\\\hline
+$\beta_0$ (Intercept) & $2.034$                  & $0.2595$                 &  $7.839$  & $5.05\times10^{-5}$ & *** \\
+$\beta_1\;(x)$        & $0.04820$                & $0.01069$                &  $4.510$  & $0.00198$           & **  \\
+$\beta_2\;(x^2)$      & $-4.149\times10^{-4}$    & $1.160\times10^{-4}$     & $-3.576$  & $0.00723$           & ** \\
+$\beta_3\;(x^3)$      & $1.128\times10^{-6}$     & $3.461\times10^{-7}$     &  $3.260$  & $0.01153$           & *  \\\hline
+\end{tabular}
+\end{center}
+
+\medskip
+\begin{decisionbox}
+\textbf{Fitted equation:}
+\[
+  \boxed{\yhat \;=\; 2.034 \;+\; 0.04820\,x \;-\; 0.0004149\,x^2 \;+\; 0.000001128\,x^3}
+\]
+\end{decisionbox}
+
+\begin{interpretbox}
+The model explains \textbf{86.43\%} of the variation in crop yield ($R^2 = 0.8643$, Adjusted $R^2 = 0.8134$). All three polynomial terms are statistically significant, indicating that the relationship between fertilizer and yield is non-linear — yield rises initially, then begins to level off at higher fertilizer doses, which is consistent with the agronomic concept of diminishing returns.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (b) — Test for Significance of Regression}
+% ----------------------------------------------------------
+
+\textbf{Hypotheses:}
+\[
+  H_0\colon \beta_1 = \beta_2 = \beta_3 = 0
+  \qquad\text{vs}\qquad
+  H_1\colon \text{at least one } \beta_i \neq 0
+\]
+
+\begin{lstlisting}[caption={Overall F-Test via ANOVA}]
+anova(model3)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Analysis of Variance Table
+Response: y
+                        Df  Sum Sq  Mean Sq   F value   Pr(>F)
+poly(x, 3, raw=TRUE)     3  4.5237  1.50791   16.984    0.000788 ***
+Residuals                8  0.7103  0.08879
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lccccc}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Source} &
+\textbf{\color{white}Df} &
+\textbf{\color{white}SS} &
+\textbf{\color{white}MS} &
+\textbf{\color{white}$F$-statistic} &
+\textbf{\color{white}$p$-value}\\\hline
+Regression & 3  & 4.5237 & 1.5079 & 16.984 & $0.000788$\;*** \\
+Residuals  & 8  & 0.7103 & 0.0888 & ---    & ---             \\
+Total      & 11 & 5.2340 & ---    & ---    & ---             \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+$F = 16.984$, $p = 0.000788 < 0.05$.\enspace We \textbf{reject} $H_0$. The regression model is highly significant — the three polynomial terms together explain a significant portion of the variation in crop yield.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (c) — Test $H_0\colon \beta_2 = 0$}
+% ----------------------------------------------------------
+
+\textbf{Hypotheses:}
+\[
+  H_0\colon \beta_2 = 0 \qquad\text{vs}\qquad H_1\colon \beta_2 \neq 0
+\]
+
+\begin{lstlisting}[caption={Individual $t$-test and Partial $F$-test for the Quadratic Term}]
+# Individual t-test is read directly from the full model summary:
+# poly(x, 3, raw=TRUE)2   -4.149e-04   1.160e-04   -3.576   0.007229 **
+
+# Confirm with a partial F-test (full vs. model without quadratic term)
+model_no_quad <- lm(y ~ poly(x, 1, raw = TRUE) + I(x^3))
+anova(model_no_quad, model3)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+          Res.Df    RSS   Df   Sum of Sq      F       Pr(>F)
+Model 1      9   1.84573
+Model 2      8   0.71029   1   1.1355     12.789   0.007229 **
+
+Individual t-test  ->  t = -3.576,   p-value = 0.00723
+\end{lstlisting}
+
+\begin{interpretbox}
+Both tests give the same conclusion: $t = -3.576$, $p = 0.00723 < 0.05$ (individual $t$-test); $F = 12.789$, $p = 0.007229 < 0.05$ (partial $F$-test). We \textbf{reject} $H_0\colon\beta_2 = 0$. The quadratic term is statistically significant and \textbf{cannot be deleted} from the model — removing it leads to a significantly worse fit.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (d) — Predicted Values of $Y$}
+% ----------------------------------------------------------
+
+\begin{lstlisting}[caption={Computing Fitted Values and Residuals}]
+fitted_vals <- fitted(model3)
+result <- data.frame(
+  SL          = 1:12,
+  x           = x,
+  y_actual    = y,
+  y_predicted = round(fitted_vals, 4),
+  residual    = round(y - fitted_vals, 4)
+)
+print(result)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+   SL   x  y_actual  y_predicted  residual
+1   1   0    2.091      2.0340      0.0570
+2   2  20    2.536      2.8410     -0.3050
+3   3  40    3.649      3.3704      0.2786
+4   4  60    4.058      3.6761      0.3819
+5   5  80    3.367      3.8124     -0.4454
+6   6 100    3.609      3.8334     -0.2244
+7   7 120    4.006      3.7933      0.2127
+8   8 140    3.809      3.7462      0.0628
+9   9 160    3.851      3.7463      0.1047
+10 10 180    3.616      3.8478     -0.2318
+11 11 200    4.264      4.1047      0.1593
+12 12 220    4.521      4.5714     -0.0504
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{>{\centering}p{1cm}>{\centering}p{2cm}
+                >{\centering}p{2.4cm}>{\centering}p{2.8cm}
+                >{\centering\arraybackslash}p{2.8cm}}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}SL} &
+\textbf{\color{white}$x$ (kg/ha)} &
+\textbf{\color{white}$y$ Actual} &
+\textbf{\color{white}$\hat{y}$ Predicted} &
+\textbf{\color{white}Residual $(y-\hat{y})$}\\\hline
+1  & 0   & 2.091 & 2.0340 & $ 0.0570$ \\
+2  & 20  & 2.536 & 2.8410 & $-0.3050$ \\
+3  & 40  & 3.649 & 3.3704 & $ 0.2786$ \\
+4  & 60  & 4.058 & 3.6761 & $ 0.3819$ \\
+5  & 80  & 3.367 & 3.8124 & $-0.4454$ \\
+6  & 100 & 3.609 & 3.8334 & $-0.2244$ \\
+7  & 120 & 4.006 & 3.7933 & $ 0.2127$ \\
+8  & 140 & 3.809 & 3.7462 & $ 0.0628$ \\
+9  & 160 & 3.851 & 3.7463 & $ 0.1047$ \\
+10 & 180 & 3.616 & 3.8478 & $-0.2318$ \\
+11 & 200 & 4.264 & 4.1047 & $ 0.1593$ \\
+12 & 220 & 4.521 & 4.5714 & $-0.0504$ \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+The residuals are small and alternate in sign, with no systematic pattern. The largest residual is $-0.4454$ (observation 5). This confirms that the model fits the data reasonably well across the entire range of fertilizer levels.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (e) — Model with \texttt{poly(x,3)} and Residual Diagnostics}
+% ----------------------------------------------------------
+
+Using \texttt{poly(x,3)} (orthogonal polynomials) gives numerically more stable estimates. The $R^2$, Adjusted $R^2$, residuals, and fitted values are identical to Part~(a).
+
+\begin{lstlisting}[caption={Orthogonal Polynomial Fit and Diagnostic Plots}]
+model_poly <- lm(y ~ poly(x, 3))
+summary(model_poly)
+
+par(mfrow = c(1, 2))
+
+# Residuals vs Fitted
+plot(fitted(model_poly), residuals(model_poly),
+     xlab = "Fitted Values", ylab = "Residuals",
+     main = "Residuals vs Fitted",
+     pch = 16, col = "#2E75B6")
+abline(h = 0, col = "red", lty = 2, lwd = 2)
+grid()
+
+# Normal Q-Q Plot
+qqnorm(residuals(model_poly), pch = 16, col = "#2E75B6",
+       main = "Normal Q-Q Plot")
+qqline(residuals(model_poly), col = "red", lwd = 2)
+grid()
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Coefficients:
+            Estimate  Std. Error  t value  Pr(>|t|)
+(Intercept)  3.61475    0.08602   42.024   1.13e-10 ***
+poly(x,3)1   1.78701    0.29797    5.997   0.000324 ***
+poly(x,3)2  -0.62187    0.29797   -2.087   0.070341 .
+poly(x,3)3   0.97139    0.29797    3.260   0.011527 *
+
+Multiple R-squared: 0.8643,  Adjusted R-squared: 0.8134
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{residuals_plot.png}
+  \caption{Residuals vs Fitted (left) and Normal Q-Q Plot (right)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{poly_fit_plot.png}
+  \caption{Scatter plot with fitted 3rd degree polynomial curve}
+\end{figure}
+
+\begin{interpretbox}
+\textbf{Residuals vs Fitted:} Points are randomly scattered around zero with no clear pattern, suggesting the linearity and constant-variance assumptions hold.\\[4pt]
+\textbf{Q-Q Plot:} Points follow the diagonal reference line closely, supporting the normality of residuals. No serious assumption violations are detected.
+\end{interpretbox}
+
+\newpage
+% ============================================================
+%  QUESTION 2
+% ============================================================
+\section{Question 2: Poisson Regression — Doctor Visits}
+
+\begin{questionbox}
+\textbf{Problem Statement.}\enspace Doctor visits (count data) for 15 patients are given below along with age, annual income, and chronic illness status.
+
+\medskip
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ccccc}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Patient ID} &
+\textbf{\color{white}Age (Years)} &
+\textbf{\color{white}Annual Income (\$000s)} &
+\textbf{\color{white}Chronic Illness (0/1)} &
+\textbf{\color{white}Doctor Visits/Year}\\\hline
+1  & 25 & 35 & 0 &  2 \\  2  & 32 & 42 & 1 &  6 \\
+3  & 40 & 28 & 0 &  1 \\  4  & 28 & 50 & 0 &  3 \\
+5  & 51 & 60 & 1 &  8 \\  6  & 47 & 55 & 1 &  7 \\
+7  & 30 & 25 & 0 &  1 \\  8  & 35 & 45 & 0 &  2 \\
+9  & 62 & 48 & 1 & 10 \\ 10  & 55 & 40 & 1 &  9 \\
+11 & 45 & 30 & 0 &  2 \\ 12  & 38 & 33 & 0 &  3 \\
+13 & 29 & 36 & 0 &  2 \\ 14  & 60 & 52 & 1 & 11 \\
+15 & 50 & 58 & 1 &  8 \\\hline
+\end{tabular}%
+}
+\end{center}
+
+\medskip
+\textbf{Tasks:}
+\begin{enumerate}[label=(\roman*), leftmargin=2em, itemsep=2pt]
+  \item Fit a Poisson regression model using the above data.
+  \item Find all IRRs (Incidence Rate Ratios) and interpret the results.
+  \item Fit an OLS regression model and compare the results with Poisson regression.
+  \item Find the Adjusted $R^2$ and construct the ANOVA table for the OLS fitted model.
+  \item Write a report on your findings.
+\end{enumerate}
+\end{questionbox}
+
+% ----------------------------------------------------------
+\subsection{Part (i) — Poisson Regression Model}
+% ----------------------------------------------------------
+
+The Poisson regression model with log link is:
+\[
+  \log(\mu_i) \;=\; \beta_0 + \beta_1\,\text{Age}_i + \beta_2\,\text{Income}_i + \beta_3\,\text{Chronic}_i
+\]
+
+\begin{lstlisting}[caption={Fitting the Poisson GLM}]
+age     <- c(25,32,40,28,51,47,30,35,62,55,45,38,29,60,50)
+income  <- c(35,42,28,50,60,55,25,45,48,40,30,33,36,52,58)
+chronic <- c( 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1)
+visits  <- c( 2, 6, 1, 3, 8, 7, 1, 2,10, 9, 2, 3, 2,11, 8)
+df2 <- data.frame(age, income, chronic, visits)
+
+poisson_model <- glm(visits ~ age + income + chronic,
+                     data = df2, family = poisson(link = "log"))
+summary(poisson_model)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Coefficients:
+             Estimate   Std. Error  z value  Pr(>|z|)
+(Intercept) -0.155605   0.810466    -0.192   0.8477
+age          0.017193   0.014385     1.195   0.2320
+income       0.007463   0.016173     0.461   0.6445
+chronic      1.017624   0.466797     2.180   0.0293 *
+
+Null deviance:      36.499  on 14 df
+Residual deviance:   2.475  on 11 df
+AIC: 58.716
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lccccc}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Predictor} &
+\textbf{\color{white}Estimate ($\hat\beta$)} &
+\textbf{\color{white}Std.\ Error} &
+\textbf{\color{white}$z$-value} &
+\textbf{\color{white}$p$-value} &
+\textbf{\color{white}Sig.}\\\hline
+Intercept       & $-0.1556$ & 0.8105 & $-0.192$ & 0.8477 &   \\
+Age             &  0.01719  & 0.01439 &  1.195  & 0.2320 &   \\
+Income          &  0.00746  & 0.01617 &  0.461  & 0.6445 &   \\
+Chronic illness &  1.01762  & 0.46680 &  2.180  & 0.0293 & * \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+Chronic illness is the only statistically significant predictor ($p = 0.029$). The model shows excellent fit: the residual deviance ratio is $2.475/11 \approx 0.23$, well below~1, indicating \textbf{no overdispersion}.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (ii) — Incidence Rate Ratios (IRR)}
+% ----------------------------------------------------------
+
+The IRR for each predictor is $\text{IRR} = e^{\hat\beta}$. An IRR $> 1$ indicates an increased visit rate; IRR $< 1$ indicates a decreased rate.
+
+\begin{lstlisting}[caption={Computing IRRs with 95\% Confidence Intervals}]
+irr    <- exp(coef(poisson_model))
+irr_ci <- exp(confint(poisson_model))
+
+data.frame(
+  Estimate    = round(coef(poisson_model), 5),
+  IRR         = round(irr, 5),
+  CI_Lower_95 = round(irr_ci[, 1], 5),
+  CI_Upper_95 = round(irr_ci[, 2], 5)
+)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+            Estimate     IRR    CI_Lower_95  CI_Upper_95
+(Intercept) -0.15560   0.85590    0.15767     3.85291
+age          0.01719   1.01734    0.98995     1.04768
+income       0.00746   1.00749    0.97609     1.04020
+chronic      1.01762   2.76661    1.07452     6.78332
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lccccp{4.2cm}}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Predictor} &
+\textbf{\color{white}$\hat\beta$} &
+\textbf{\color{white}IRR} &
+\textbf{\color{white}95\% CI} &
+\textbf{\color{white}Sig.} &
+\textbf{\color{white}Interpretation}\\\hline
+Intercept       & $-0.156$ & 0.856 & (0.158,\;3.853) &   & Baseline rate \\
+Age             &  0.0172  & 1.017 & (0.990,\;1.048) &   & +1.7\% per year of age \\
+Income          &  0.0075  & 1.007 & (0.976,\;1.040) &   & +0.7\% per \$1k income \\
+Chronic illness &  1.0176  & 2.767 & (1.075,\;6.783) & * & 2.77$\times$ more visits \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+\textbf{Chronic illness} (IRR $= 2.767$, $p = 0.029$): Patients with a chronic illness visit the doctor \textbf{2.77 times more frequently} than those without, after controlling for age and income. The 95\% CI $(1.07,\,6.78)$ does not include 1, confirming significance.\\[4pt]
+\textbf{Age and Income} are not statistically significant ($p > 0.05$), though both show a small positive association with visit frequency.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (iii) — OLS Model and Comparison with Poisson}
+% ----------------------------------------------------------
+
+\begin{lstlisting}[caption={OLS Regression and Model Comparison}]
+ols_model <- lm(visits ~ age + income + chronic, data = df2)
+summary(ols_model)
+
+cat("Poisson AIC:", AIC(poisson_model), "\n")
+cat("OLS AIC    :", AIC(ols_model), "\n")
+cat("Poisson Residual Deviance:", poisson_model$deviance,
+    "on", poisson_model$df.residual, "df\n")
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Coefficients:
+            Estimate  Std. Error  t value  Pr(>|t|)
+(Intercept) -2.97467   1.74812    -1.702   0.117
+age          0.10141   0.03313     3.062   0.011 *
+income       0.04403   0.03438     1.281   0.227
+chronic      3.99834   0.96302     4.152   0.002 **
+
+Multiple R-squared: 0.9368,  Adjusted R-squared: 0.9195
+F-statistic: 54.33 on 3 and 11 DF,  p-value: 6.97e-07
+
+Poisson AIC: 58.716
+OLS AIC    : 48.088
+Poisson Residual Deviance: 2.475 on 11 df
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lll}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Metric} &
+\textbf{\color{white}Poisson Regression} &
+\textbf{\color{white}OLS Regression}\\\hline
+Model type            & GLM (Poisson, log link) & Linear (Gaussian)    \\
+AIC                   & 58.716                  & 48.088               \\
+Residual deviance     & 2.475 on 11 df          & ---                  \\
+Adjusted $R^2$        & ---                     & 0.9195               \\
+Chronic $p$-value     & $0.029^*$               & $0.002^{**}$         \\
+Age $p$-value         & 0.232 (not sig.)        & $0.011^*$            \\
+Predicts negatives?   & No                      & Yes (a drawback)     \\
+Suitable for counts?  & \textbf{Yes}            & No (assumptions violated) \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+Both models agree that chronic illness is the strongest predictor. The OLS model cannot guarantee non-negative predictions and violates the constant-variance assumption for counts. The Poisson model is theoretically appropriate here. The lower OLS AIC is not evidence that OLS is better — it arises from different likelihood frameworks and should not be compared directly across model families.
+\end{interpretbox}
+
+% ----------------------------------------------------------
+\subsection{Part (iv) — Adjusted $R^2$ and ANOVA Table for OLS}
+% ----------------------------------------------------------
+
+\begin{lstlisting}[caption={Adjusted $R^2$ and Sequential ANOVA for OLS Model}]
+cat("Multiple R-squared :", summary(ols_model)$r.squared, "\n")
+cat("Adjusted R-squared :", summary(ols_model)$adj.r.squared, "\n")
+anova(ols_model)
+\end{lstlisting}
+
+\begin{lstlisting}[style=Routput]
+Multiple R-squared : 0.93678
+Adjusted R-squared : 0.91953
+
+Analysis of Variance Table (Sequential / Type I SS):
+          Df   Sum Sq   Mean Sq   F value   Pr(>F)
+age        1  125.110  125.110   123.680   2.532e-07 ***
+income     1   22.325   22.325    22.070   0.000652  ***
+chronic    1   17.437   17.437    17.238   0.001611  **
+Residuals 11   11.127    1.012
+\end{lstlisting}
+
+\begin{center}
+\rowcolors{2}{roweven}{white}
+\begin{tabular}{lccccc}
+\arrayrulecolor{tableborder}
+\rowcolor{tableheader}
+\textbf{\color{white}Source} &
+\textbf{\color{white}Df} &
+\textbf{\color{white}SS} &
+\textbf{\color{white}MS} &
+\textbf{\color{white}$F$-value} &
+\textbf{\color{white}$p$-value}\\\hline
+Age             &  1 & 125.110 & 125.110 & 123.680 & $2.53\times10^{-7}$\;*** \\
+Income          &  1 &  22.325 &  22.325 &  22.070 & $0.00065$\;***           \\
+Chronic illness &  1 &  17.437 &  17.437 &  17.238 & $0.00161$\;**            \\
+Residuals       & 11 &  11.127 &   1.012 & ---     & ---                      \\
+Total           & 14 & 175.999 & ---     & ---     & ---                      \\\hline
+\end{tabular}
+\end{center}
+
+\begin{interpretbox}
+Adjusted $R^2 = 0.9195$: after accounting for model complexity, 91.95\% of the variance in doctor visits is explained. All three predictors are individually significant in the sequential ANOVA. Age contributes the largest share of explained variance ($SS = 125.11$), which makes clinical sense as older patients tend to have more health issues.
+\end{interpretbox}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{poisson_diagnostics.png}
+  \caption{Left: Poisson Pearson residuals vs.\ fitted values.\enspace Right: Actual vs.\ predicted (Poisson vs.\ OLS)}
+\end{figure}
+
+\clearpage
+% ----------------------------------------------------------
+\subsection{Part (v) — Report on Findings}
+% ----------------------------------------------------------
+
+For the doctor visits data, Poisson regression is the appropriate model since the outcome is a non-negative count. The model identified \textbf{chronic illness} as the only statistically significant predictor (IRR $= 2.767$, $p = 0.029$): patients with a chronic illness visit the doctor approximately 2.77 times more per year than healthy patients, holding other factors constant. Age and income were not statistically significant, though both showed a small positive association. The model showed no overdispersion (deviance ratio $\approx 0.23$), confirming the Poisson distributional assumption. The OLS model produced broadly consistent directional findings (Adj.~$R^2 = 0.9195$) but is technically inappropriate for count outcomes and can yield negative predictions. Overall, Poisson regression is the recommended approach for modeling healthcare utilization count data of this type.
+\end{document}
